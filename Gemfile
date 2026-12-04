@@ -9,7 +9,7 @@ gem "rake", "~> 13.4"
 
 gem "rspec", "~> 3.0"
 
-gem "rubocop", "~> 1.92"
+gem "rubocop", "~> 1.93"
 gem "rubocop-rspec", "~> 3.10", require: false
 
 gem "lefthook", "~> 2.2", require: false
