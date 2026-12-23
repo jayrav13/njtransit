@@ -181,7 +181,7 @@ bin/console        # Interactive prompt
 
 ### CI & Release
 
-CI runs automatically on pull requests (RuboCop + RSpec on Ruby 3.2/3.3). Merging to main with a version bump triggers the release workflow, which publishes to RubyGems via Trusted Publishing and creates a GitHub release.
+CI runs automatically on pull requests (RuboCop + RSpec on Ruby 3.2/3.3/3.4). Merging to main with a version bump triggers the release workflow, which publishes to RubyGems via Trusted Publishing and creates a GitHub release.
 
 ```sh
 bin/ci-watch <pr-number>         # Check CI status for a PR
@@ -189,6 +189,25 @@ bin/ci-watch <pr-number> --poll  # Poll until CI completes
 bin/release-watch                # Check release workflow status
 bin/release-watch --poll         # Poll until gem is published
 ```
+
+### API Reference
+
+NJ Transit's official reference is a set of PDFs plus OpenAPI ("Swagger") specs, all downloadable without signing in. One script pulls them and checks the gem against them (Python 3.9+, standard library only; `pdftotext` from `brew install poppler` is optional and adds text copies of the PDFs):
+
+```sh
+.claude/skills/fetch-njt-api-docs/scripts/fetch_docs.py fetch      # download PDFs + specs
+.claude/skills/fetch-njt-api-docs/scripts/fetch_docs.py endpoints  # list endpoints and form fields
+.claude/skills/fetch-njt-api-docs/scripts/fetch_docs.py check      # compare lib/ with the specs
+```
+
+| Path | Contents | Committed |
+|---|---|---|
+| `docs/api/reference/` | NJ Transit's PDFs and their text copies | No (git-ignored, not for distribution) |
+| `docs/reference/njtransit/swagger/` | Developer OpenAPI specs: the source of truth for form-field names | Yes |
+| `docs/reference/njtransit/MANIFEST.tsv` | sha256 of every file, so a revised document shows up as a diff | Yes |
+| `docs/reference/njtransit/PORTAL_NOTES.md` | How the developer portal works signed in vs. signed out, rate limits, and a gap analysis of the gem | Yes |
+
+`check` reports `MISMATCH` when a method sends a form field the spec doesn't define (NJ Transit appears to ignore such fields rather than reject them), `UNSENT` for spec fields the gem never sends, and `MISSING` for endpoints the gem doesn't wrap. The full walkthrough, including how to browse each spec in Swagger UI, is in [`.claude/skills/fetch-njt-api-docs/SKILL.md`](.claude/skills/fetch-njt-api-docs/SKILL.md). In Claude Code, ask to "fetch the NJ Transit API docs" or "check the gem against the spec".
 
 ## Contributing
 

@@ -1,0 +1,1163 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "BUSDV2",
+    "version": "v3"
+  },
+  "paths": {
+    "/api/BUSDV2/authenticateUser": {
+      "post": {
+        "tags": [
+          "BUSDV2"
+        ],
+        "summary": "authenticates user and provides security token",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "username": {
+                  "style": "form"
+                },
+                "password": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserAuthentication"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserAuthentication"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserAuthentication"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BUSDV2/getServerTime": {
+      "post": {
+        "tags": [
+          "BUSDV2"
+        ],
+        "summary": "simple call used for verifying server conditions\r\n\r\nwill be removed",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "token": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerTime"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerTime"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerTime"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BUSDV2/getLocations": {
+      "post": {
+        "tags": [
+          "BUSDV2"
+        ],
+        "summary": "Returns a listing of all defined locations.",
+        "description": "Fields :\r\n<br></br>\r\ntoken : the requesting user's authentication token\r\n<br></br>\r\nmode : allowed values : \"BUS\", \"NLR\", \"HBLR\", \"RL\", or \"ALL\"     \r\n<br></br>",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "default": "ALL"
+                  }
+                }
+              },
+              "encoding": {
+                "token": {
+                  "style": "form"
+                },
+                "mode": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BusLocationData"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BusLocationData"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BusLocationData"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BUSDV2/getBusRoutes": {
+      "post": {
+        "tags": [
+          "BUSDV2"
+        ],
+        "summary": "",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "default": "ALL"
+                  }
+                }
+              },
+              "encoding": {
+                "token": {
+                  "style": "form"
+                },
+                "mode": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Routes"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Routes"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Routes"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BUSDV2/getBusDirectionsData": {
+      "post": {
+        "tags": [
+          "BUSDV2"
+        ],
+        "summary": "",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  },
+                  "route": {
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "token": {
+                  "style": "form"
+                },
+                "route": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Directions"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Directions"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Directions"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BUSDV2/getStops": {
+      "post": {
+        "tags": [
+          "BUSDV2"
+        ],
+        "summary": "",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  },
+                  "route": {
+                    "type": "string"
+                  },
+                  "direction": {
+                    "type": "string"
+                  },
+                  "namecontains": {
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "token": {
+                  "style": "form"
+                },
+                "route": {
+                  "style": "form"
+                },
+                "direction": {
+                  "style": "form"
+                },
+                "namecontains": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StopData"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StopData"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StopData"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BUSDV2/getRouteTrips": {
+      "post": {
+        "tags": [
+          "BUSDV2"
+        ],
+        "summary": "",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  },
+                  "location": {
+                    "type": "string"
+                  },
+                  "route": {
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "token": {
+                  "style": "form"
+                },
+                "location": {
+                  "style": "form"
+                },
+                "route": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DVTrip"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DVTrip"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DVTrip"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BUSDV2/getStopName": {
+      "post": {
+        "tags": [
+          "BUSDV2"
+        ],
+        "summary": "",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  },
+                  "stopnum": {
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "token": {
+                  "style": "form"
+                },
+                "stopnum": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/StopName"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StopName"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StopName"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BUSDV2/getBusLocationsData": {
+      "post": {
+        "tags": [
+          "BUSDV2"
+        ],
+        "summary": "",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  },
+                  "route": {
+                    "type": "string"
+                  },
+                  "direction": {
+                    "type": "string"
+                  },
+                  "lat": {
+                    "type": "string"
+                  },
+                  "lon": {
+                    "type": "string"
+                  },
+                  "radius": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "default": "ALL"
+                  }
+                }
+              },
+              "encoding": {
+                "token": {
+                  "style": "form"
+                },
+                "route": {
+                  "style": "form"
+                },
+                "direction": {
+                  "style": "form"
+                },
+                "lat": {
+                  "style": "form"
+                },
+                "lon": {
+                  "style": "form"
+                },
+                "radius": {
+                  "style": "form"
+                },
+                "mode": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LocationData"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LocationData"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LocationData"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BUSDV2/getBusDV": {
+      "post": {
+        "tags": [
+          "BUSDV2"
+        ],
+        "summary": "",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "default": ""
+                  },
+                  "stop": {
+                    "type": "string",
+                    "default": ""
+                  },
+                  "direction": {
+                    "type": "string",
+                    "default": ""
+                  },
+                  "route": {
+                    "type": "string",
+                    "default": ""
+                  },
+                  "IP": {
+                    "type": "string",
+                    "default": ""
+                  },
+                  "minutesRequested": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "maxVariants": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "sortMode": {
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "token": {
+                  "style": "form"
+                },
+                "stop": {
+                  "style": "form"
+                },
+                "direction": {
+                  "style": "form"
+                },
+                "route": {
+                  "style": "form"
+                },
+                "IP": {
+                  "style": "form"
+                },
+                "minutesRequested": {
+                  "style": "form"
+                },
+                "maxVariants": {
+                  "style": "form"
+                },
+                "sortMode": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/DVResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DVResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DVResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BUSDV2/getTripStops": {
+      "post": {
+        "tags": [
+          "BUSDV2"
+        ],
+        "summary": "",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  },
+                  "timing_point_id": {
+                    "type": "string"
+                  },
+                  "sched_dep_time": {
+                    "type": "string"
+                  },
+                  "internal_trip_number": {
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "token": {
+                  "style": "form"
+                },
+                "timing_point_id": {
+                  "style": "form"
+                },
+                "sched_dep_time": {
+                  "style": "form"
+                },
+                "internal_trip_number": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/tripItem"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/tripItem"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/tripItem"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BUSDV2/getVehicleLocations": {
+      "post": {
+        "tags": [
+          "BUSDV2"
+        ],
+        "summary": "",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  },
+                  "lat": {
+                    "type": "string"
+                  },
+                  "lon": {
+                    "type": "string"
+                  },
+                  "radius": {
+                    "type": "integer",
+                    "format": "int32",
+                    "default": 1
+                  },
+                  "mode": {
+                    "type": "string",
+                    "default": "ALL"
+                  }
+                }
+              },
+              "encoding": {
+                "token": {
+                  "style": "form"
+                },
+                "lat": {
+                  "style": "form"
+                },
+                "lon": {
+                  "style": "form"
+                },
+                "radius": {
+                  "style": "form"
+                },
+                "mode": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VehicleLocation"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VehicleLocation"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VehicleLocation"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BusLocationData": {
+        "type": "object",
+        "properties": {
+          "bus_terminal_code": {
+            "type": "string",
+            "description": "identifying code",
+            "nullable": true
+          },
+          "bus_terminal_name": {
+            "type": "string",
+            "description": "common name",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "a location's unique identifying code and its common name"
+      },
+      "Directions": {
+        "type": "object",
+        "properties": {
+          "Direction_1": {
+            "type": "string",
+            "nullable": true
+          },
+          "Direction_2": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DVMessage": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DVResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "$ref": "#/components/schemas/DVMessage"
+          },
+          "DVTrip": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DVTrip"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DVTrip": {
+        "type": "object",
+        "properties": {
+          "public_route": {
+            "type": "string",
+            "nullable": true
+          },
+          "header": {
+            "type": "string",
+            "nullable": true
+          },
+          "lanegate": {
+            "type": "string",
+            "nullable": true
+          },
+          "departuretime": {
+            "type": "string",
+            "nullable": true
+          },
+          "departurestatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "remarks": {
+            "type": "string",
+            "nullable": true
+          },
+          "internal_trip_number": {
+            "type": "string",
+            "nullable": true
+          },
+          "sched_dep_time": {
+            "type": "string",
+            "nullable": true
+          },
+          "timing_point_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "fullscreen": {
+            "type": "string",
+            "nullable": true
+          },
+          "passload": {
+            "type": "string",
+            "nullable": true
+          },
+          "vehicle_id": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "LocationData": {
+        "type": "object",
+        "properties": {
+          "busstopdescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "busstopnumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "latitude": {
+            "type": "string",
+            "nullable": true
+          },
+          "longitude": {
+            "type": "string",
+            "nullable": true
+          },
+          "distance": {
+            "type": "string",
+            "nullable": true
+          },
+          "modetype": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Routes": {
+        "type": "object",
+        "properties": {
+          "BusRouteID": {
+            "type": "string",
+            "nullable": true
+          },
+          "BusRouteDescription": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ServerTime": {
+        "type": "object",
+        "properties": {
+          "serverTime": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "StopData": {
+        "type": "object",
+        "properties": {
+          "busstopdescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "busstopnumber": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "StopName": {
+        "type": "object",
+        "properties": {
+          "stopName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "tripItem": {
+        "type": "object",
+        "properties": {
+          "TripNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "TimePoint": {
+            "type": "string",
+            "nullable": true
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true
+          },
+          "SchedLaneGate": {
+            "type": "string",
+            "nullable": true
+          },
+          "ManLaneGate": {
+            "type": "string",
+            "nullable": true
+          },
+          "SchedDepTime": {
+            "type": "string",
+            "nullable": true
+          },
+          "ApproxTime": {
+            "type": "string",
+            "nullable": true
+          },
+          "StopID": {
+            "type": "string",
+            "nullable": true
+          },
+          "Status": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UserAuthentication": {
+        "type": "object",
+        "properties": {
+          "Authenticated": {
+            "type": "string",
+            "nullable": true
+          },
+          "UserToken": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "VehicleLocation": {
+        "type": "object",
+        "properties": {
+          "VehicleLat": {
+            "type": "string",
+            "nullable": true
+          },
+          "VehicleLong": {
+            "type": "string",
+            "nullable": true
+          },
+          "VehicleID": {
+            "type": "string",
+            "nullable": true
+          },
+          "VehiclePassengerLoad": {
+            "type": "string",
+            "nullable": true
+          },
+          "VehicleRoute": {
+            "type": "string",
+            "nullable": true
+          },
+          "VehicleDestination": {
+            "type": "string",
+            "nullable": true
+          },
+          "VehicleDistanceMiles": {
+            "type": "string",
+            "nullable": true
+          },
+          "VehicleInternalTripNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "VehicleScheduledDeparture": {
+            "type": "string",
+            "nullable": true
+          },
+          "VehicleSecondsLate": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
