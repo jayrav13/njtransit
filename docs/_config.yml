@@ -1,6 +1,12 @@
 # GitHub Pages (Jekyll) config for jayravaliya.com/njtransit.
+
 # docs/reference/ holds maintainer-only NJ Transit API reference material
 # (Swagger specs, portal notes); keep it in the repo but off the public site.
 # docs/api/ is git-ignored and never reaches Pages.
 exclude:
   - reference
+
+# Markdown files without front matter are rendered to .html by
+# jekyll-optional-front-matter; don't also publish the raw .md sources.
+optional_front_matter:
+  remove_originals: true

@@ -1,7 +1,5 @@
 # NJTransit Gem: Dev Infra Alignment + Terminal Agent — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Align njtransit gem's dev infrastructure (linting, CI, hooks) with the tenor project's patterns, and create a Claude Code terminal agent that can answer real-time NJ Transit questions.
 
 **Architecture:** Four independent workstreams: (1) RuboCop + Gemfile cleanup, (2) GitHub Actions CI upgrade, (3) lefthook alignment, (4) Claude Code slash command agent. The first three are infrastructure — no Ruby code changes. The fourth is a new `.claude/commands/njtransit.md` file that teaches Claude how to use the gem's API.
