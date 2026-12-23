@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- GitHub Pages site (`docs/`): raw `.md` sources are no longer published next to the rendered pages, internal agent instructions are removed from the published plans, and unknown paths get a custom 404 page linking back to the site
+
+## [1.3.2] - 2026-12-23
+
 ### Added
 
 - `fetch-njt-api-docs` Claude Code skill (`.claude/skills/`) that pulls NJ Transit's official reference PDFs into git-ignored `docs/api/reference/` and the developer Swagger specs into `docs/reference/njtransit/`, with a checksum manifest. Its Python script (`fetch_docs.py`) also has `endpoints`, which lists every endpoint and form field in the specs, and `check`, which flags gem methods that send form fields the specs don't define

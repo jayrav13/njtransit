@@ -1,7 +1,5 @@
 # GTFS Static Data Loader Implementation Plan
 
-> **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
-
 **Goal:** Add GTFS static data loading with SQLite storage and automatic Bus API enrichment.
 
 **Architecture:** Sequel gem for database access, SQLite for persistent storage at XDG-compliant path. GTFS import is a one-time deployment step via Rake task. Bus API methods automatically enrich responses with GTFS data (lat/lon, route names).
