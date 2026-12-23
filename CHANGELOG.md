@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- `fetch-njt-api-docs` Claude Code skill (`.claude/skills/`) that pulls NJ Transit's official reference PDFs into git-ignored `docs/api/reference/` and the developer Swagger specs into `docs/reference/njtransit/`, with a checksum manifest
+- `docs/reference/njtransit/PORTAL_NOTES.md`: how the developer portal differs signed in vs. signed out, where the real reference lives, documented rate limits, and a gap analysis of the gem against the reference
+- `CLAUDE.md` "Overview and setup" section
+
+## [1.3.1] - 2026-11-16
+
 ### Fixed
 
 - Threads sharing one client no longer mint a token each when NJ Transit rejects the token they all sent. Renewal is single-flight per API (one lock per token key, shared by every client in the process): the first thread mints, the others retry with its token. A rejection deletes the stored token only if it is still the one that was sent, and a token another thread or client already stored is reused without minting. Applies on both the JSON form and raw (GTFS-RT) paths

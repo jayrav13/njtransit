@@ -1,0 +1,12 @@
+file	bytes	sha256	source
+appDocumentation.js	6928	ed3f011544d7d00efa977e4f20df2ce0ef81daa101d0d4397189ea978ea0c065	https://developer.njtransit.com/registration/appDocumentation.js
+NJTRANSIT_BUS_GTFSRT_G2 3.pdf	617461	54c3e665c01cfc62da0363bdf4cf4893474010d776a68549343cd116bab3f24b	https://developer.njtransit.com/registration/files/NJTRANSIT_BUS_GTFSRT_G2%203.pdf
+NJTRANSIT_BUS_GTFSRT_V1.pdf	340667	47be4cc3a91ab6c1451c497da761d725319cb2f315d078c0a8094735a15fc865	https://developer.njtransit.com/registration/files/NJTRANSIT_BUS_GTFSRT_V1.pdf
+NJTRANSIT_BUSDATA_V1.pdf	452194	96cfc881003bc10d5a48295873b7e11be01f7724b3f8ad0c7acb43814896a141	https://developer.njtransit.com/registration/files/NJTRANSIT_BUSDATA_V1.pdf
+NJTRANSIT_Rail_GTFSRT_V1.pdf	447748	9a61f134828e3a65fcf1e16782056b3b4aeb92ee2316200ac688c1e448c2bcbd	https://developer.njtransit.com/registration/files/NJTRANSIT_Rail_GTFSRT_V1.pdf
+NJTRANSIT_RailData_API_V2_1.pdf	1122796	f0a0ca36ef70e752a31ce4bf0bfa1709853363560cffa89b2545696d64f41403	https://developer.njtransit.com/registration/files/NJTRANSIT_RailData_API_V2_1.pdf
+pcsdata-BUSDV2.json	29903	27a34930512906795cf8d61d631aa635a699a13dd13ebd60d0138628a4fa6e9a	https://pcsdata.njtransit.com/swagger/BUSDV2/swagger.json
+pcsdata-GTFS.json	4530	ecb50f3bfc99de42b2f2feb0dba6c0f7222c069c71ec93f365a3c48e532ca5a5	https://pcsdata.njtransit.com/swagger/GTFS/swagger.json
+pcsdata-GTFSG2.json	4552	e5676f1b31a4e54f3048e42adf457c4b117832f4394c9228f074030c79ff8f0a	https://pcsdata.njtransit.com/swagger/GTFSG2/swagger.json
+raildata-GTFS.json	6171	2565e1c53fac6f5a3a0a07ba03d1823e9c076a2dbe95ce76b0848d1638aa5b02	https://raildata.njtransit.com/swagger/GTFS/swagger.json
+raildata-RailData.json	27673	f1c78b30d71363f625070088c458f39ab4fe235c1a50e85e463b3410210c663e	https://raildata.njtransit.com/swagger/RailData/swagger.json

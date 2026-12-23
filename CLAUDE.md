@@ -191,3 +191,19 @@ git fetch --prune
 ```
 
 Do NOT delete the branch if the release failed — it may be needed for fixes.
+
+## Overview and setup
+
+`njtransit` is a published Ruby gem (RubyGems, MIT) for NJ Transit real-time and schedule data: bus and rail departures, train tracking, GTFS static schedules loaded into a local SQLite DB, stop discovery, route planning, light rail, and raw GTFS-RT protobuf feeds. It is built to be dropped into AI agents and ships a Claude Code skill installer (`install-skill`, see `exe/`). Consumed by `nimbus`.
+
+Stack: Ruby >= 3.2.0 (`.ruby-version` is 3.2), Faraday + Typhoeus, Sequel + SQLite3, RSpec, RuboCop, lefthook.
+
+```bash
+bin/setup               # bundle install
+bundle exec rspec       # tests (all HTTP stubbed; no credentials needed)
+bin/console
+```
+
+- Runtime credentials come from the NJ Transit developer portal (developer.njtransit.com): `NJTRANSIT_USERNAME`, `NJTRANSIT_PASSWORD`. Optional: `NJTRANSIT_LOG_LEVEL`, `NJTRANSIT_BASE_URL` (bus/pcsdata host only; there is no rail-host override), `NJTRANSIT_TIMEOUT`, `NJTRANSIT_GTFS_DATABASE_PATH` (default `~/.local/share/njtransit/gtfs.sqlite3`).
+- `.mcp.json.example` / `.mcp.json.sample` are templates for a local MCP config; do not commit a filled-in copy.
+- Official API reference: run the `fetch-njt-api-docs` skill (`.claude/skills/fetch-njt-api-docs/scripts/fetch-docs.sh`). NJ Transit's PDFs land in git-ignored `docs/api/reference/` and must not be committed. The Swagger specs, `MANIFEST.tsv` and `PORTAL_NOTES.md` (signed-in vs. public portal, and a gap analysis of the gem against the reference) are committed in `docs/reference/njtransit/`. Check form-field names against the Swagger specs: a misnamed field appears to be ignored rather than rejected, so mistakes fail quietly.

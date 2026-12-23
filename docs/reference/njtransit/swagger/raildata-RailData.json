@@ -1,0 +1,1114 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "RailData",
+    "version": "v2"
+  },
+  "paths": {
+    "/api/TrainData/getToken": {
+      "post": {
+        "tags": [
+          "TrainData"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "username": {
+                  "style": "form"
+                },
+                "password": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/getTokenResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/getTokenResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/getTokenResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/TrainData/isValidToken": {
+      "post": {
+        "tags": [
+          "TrainData"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "token": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/validTokenResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/validTokenResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/validTokenResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/TrainData/getStationList": {
+      "post": {
+        "tags": [
+          "TrainData"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "token": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/getstations"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/getstations"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/getstations"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/TrainData/getStationMSG": {
+      "post": {
+        "tags": [
+          "TrainData"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  },
+                  "station": {
+                    "type": "string",
+                    "default": ""
+                  },
+                  "line": {
+                    "type": "string",
+                    "default": ""
+                  }
+                }
+              },
+              "encoding": {
+                "token": {
+                  "style": "form"
+                },
+                "station": {
+                  "style": "form"
+                },
+                "line": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/stationmsgs"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/stationmsgs"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/stationmsgs"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/TrainData/getStationSchedule": {
+      "post": {
+        "tags": [
+          "TrainData"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  },
+                  "station": {
+                    "type": "string",
+                    "default": ""
+                  },
+                  "NJTOnly": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                }
+              },
+              "encoding": {
+                "token": {
+                  "style": "form"
+                },
+                "station": {
+                  "style": "form"
+                },
+                "NJTOnly": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/dailystationinfo"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/dailystationinfo"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/dailystationinfo"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/TrainData/getTrainSchedule": {
+      "post": {
+        "tags": [
+          "TrainData"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  },
+                  "station": {
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "token": {
+                  "style": "form"
+                },
+                "station": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/stationinfo"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/stationinfo"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/stationinfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/TrainData/getTrainSchedule19Rec": {
+      "post": {
+        "tags": [
+          "TrainData"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  },
+                  "station": {
+                    "type": "string"
+                  },
+                  "line": {
+                    "type": "string",
+                    "default": ""
+                  }
+                }
+              },
+              "encoding": {
+                "token": {
+                  "style": "form"
+                },
+                "station": {
+                  "style": "form"
+                },
+                "line": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/stationinfo"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/stationinfo"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/stationinfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/TrainData/getTrainStopList": {
+      "post": {
+        "tags": [
+          "TrainData"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  },
+                  "train": {
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "token": {
+                  "style": "form"
+                },
+                "train": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/stops"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/stops"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/stops"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/TrainData/getVehicleData": {
+      "post": {
+        "tags": [
+          "TrainData"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "token": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/vehicledatainfo"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/vehicledatainfo"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/vehicledatainfo"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "capacitylist": {
+        "type": "object",
+        "properties": {
+          "VEHICLE_NO": {
+            "type": "string",
+            "nullable": true
+          },
+          "LATITUDE": {
+            "type": "string",
+            "nullable": true
+          },
+          "LONGITUDE": {
+            "type": "string",
+            "nullable": true
+          },
+          "CREATED_TIME": {
+            "type": "string",
+            "nullable": true
+          },
+          "VEHICLE_TYPE": {
+            "type": "string",
+            "nullable": true
+          },
+          "CUR_PERCENTAGE": {
+            "type": "string",
+            "nullable": true
+          },
+          "CUR_CAPACITY_COLOR": {
+            "type": "string",
+            "nullable": true
+          },
+          "CUR_PASSENGER_COUNT": {
+            "type": "string",
+            "nullable": true
+          },
+          "PREV_PERCENTAGE": {
+            "type": "string",
+            "nullable": true
+          },
+          "PREV_CAPACITY_COLOR": {
+            "type": "string",
+            "nullable": true
+          },
+          "PREV_PASSENGER_COUNT": {
+            "type": "string",
+            "nullable": true
+          },
+          "SECTIONS": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/sectionlist"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "carlist": {
+        "type": "object",
+        "properties": {
+          "CAR_NO": {
+            "type": "string",
+            "nullable": true
+          },
+          "CAR_POSITION": {
+            "type": "string",
+            "nullable": true
+          },
+          "CAR_REST": {
+            "type": "boolean"
+          },
+          "CUR_PERCENTAGE": {
+            "type": "string",
+            "nullable": true
+          },
+          "CUR_CAPACITY_COLOR": {
+            "type": "string",
+            "nullable": true
+          },
+          "CUR_PASSENGER_COUNT": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "dailyscheduleinfo": {
+        "type": "object",
+        "properties": {
+          "SCHED_DEP_DATE": {
+            "type": "string",
+            "nullable": true
+          },
+          "DESTINATION": {
+            "type": "string",
+            "nullable": true
+          },
+          "TRACK": {
+            "type": "string",
+            "nullable": true
+          },
+          "LINE": {
+            "type": "string",
+            "nullable": true
+          },
+          "TRAIN_ID": {
+            "type": "string",
+            "nullable": true
+          },
+          "CONNECTING_TRAIN_ID": {
+            "type": "string",
+            "nullable": true
+          },
+          "STATION_POSITION": {
+            "type": "string",
+            "nullable": true
+          },
+          "DIRECTION": {
+            "type": "string",
+            "nullable": true
+          },
+          "DWELL_TIME": {
+            "type": "string",
+            "nullable": true
+          },
+          "PERM_PICKUP": {
+            "type": "string",
+            "nullable": true
+          },
+          "PERM_DROPOFF": {
+            "type": "string",
+            "nullable": true
+          },
+          "STOP_CODE": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "dailystationinfo": {
+        "type": "object",
+        "properties": {
+          "STATION_2CHAR": {
+            "type": "string",
+            "nullable": true
+          },
+          "STATIONNAME": {
+            "type": "string",
+            "nullable": true
+          },
+          "ITEMS": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/dailyscheduleinfo"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "getTokenResponse": {
+        "type": "object",
+        "properties": {
+          "Authenticated": {
+            "type": "string",
+            "nullable": true
+          },
+          "UserToken": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "getstations": {
+        "type": "object",
+        "properties": {
+          "STATION_2CHAR": {
+            "type": "string",
+            "nullable": true
+          },
+          "STATIONNAME": {
+            "type": "string",
+            "nullable": true
+          },
+          "STATION_14CHAR": {
+            "type": "string",
+            "nullable": true
+          },
+          "WHEELCHAIR_ACCESSIBLE": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "scheduleinfo": {
+        "type": "object",
+        "properties": {
+          "SCHED_DEP_DATE": {
+            "type": "string",
+            "nullable": true
+          },
+          "DESTINATION": {
+            "type": "string",
+            "nullable": true
+          },
+          "TRACK": {
+            "type": "string",
+            "nullable": true
+          },
+          "LINE": {
+            "type": "string",
+            "nullable": true
+          },
+          "TRAIN_ID": {
+            "type": "string",
+            "nullable": true
+          },
+          "CONNECTING_TRAIN_ID": {
+            "type": "string",
+            "nullable": true
+          },
+          "STATUS": {
+            "type": "string",
+            "nullable": true
+          },
+          "SEC_LATE": {
+            "type": "string",
+            "nullable": true
+          },
+          "LAST_MODIFIED": {
+            "type": "string",
+            "nullable": true
+          },
+          "BACKCOLOR": {
+            "type": "string",
+            "nullable": true
+          },
+          "FORECOLOR": {
+            "type": "string",
+            "nullable": true
+          },
+          "SHADOWCOLOR": {
+            "type": "string",
+            "nullable": true
+          },
+          "GPSLATITUDE": {
+            "type": "string",
+            "nullable": true
+          },
+          "GPSLONGITUDE": {
+            "type": "string",
+            "nullable": true
+          },
+          "GPSTIME": {
+            "type": "string",
+            "nullable": true
+          },
+          "STATION_POSITION": {
+            "type": "string",
+            "nullable": true
+          },
+          "LINECODE": {
+            "type": "string",
+            "nullable": true
+          },
+          "LINEABBREVIATION": {
+            "type": "string",
+            "nullable": true
+          },
+          "INLINEMSG": {
+            "type": "string",
+            "nullable": true
+          },
+          "CAPACITY": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/capacitylist"
+            },
+            "nullable": true
+          },
+          "STOPS": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/stoplist"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "sectionlist": {
+        "type": "object",
+        "properties": {
+          "SECTION_POSITION": {
+            "type": "string",
+            "nullable": true
+          },
+          "CUR_PERCENTAGE": {
+            "type": "string",
+            "nullable": true
+          },
+          "CUR_CAPACITY_COLOR": {
+            "type": "string",
+            "nullable": true
+          },
+          "CUR_PASSENGER_COUNT": {
+            "type": "string",
+            "nullable": true
+          },
+          "CARS": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/carlist"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "stationinfo": {
+        "type": "object",
+        "properties": {
+          "STATION_2CHAR": {
+            "type": "string",
+            "nullable": true
+          },
+          "STATIONNAME": {
+            "type": "string",
+            "nullable": true
+          },
+          "STATIONMSGS": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/stationmsgs"
+            },
+            "nullable": true
+          },
+          "ITEMS": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/scheduleinfo"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "stationmsgs": {
+        "type": "object",
+        "properties": {
+          "MSG_TYPE": {
+            "type": "string",
+            "nullable": true
+          },
+          "MSG_TEXT": {
+            "type": "string",
+            "nullable": true
+          },
+          "MSG_RICHTEXT": {
+            "type": "string",
+            "nullable": true
+          },
+          "MSG_PUBDATE": {
+            "type": "string",
+            "nullable": true
+          },
+          "MSG_ID": {
+            "type": "string",
+            "nullable": true
+          },
+          "MSG_AGENCY": {
+            "type": "string",
+            "nullable": true
+          },
+          "MSG_SOURCE": {
+            "type": "string",
+            "nullable": true
+          },
+          "MSG_STATION_SCOPE": {
+            "type": "string",
+            "nullable": true
+          },
+          "MSG_LINE_SCOPE": {
+            "type": "string",
+            "nullable": true
+          },
+          "MSG_PUBDATE_UTC": {
+            "type": "string",
+            "nullable": true
+          },
+          "MSG_URL": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "stoplines": {
+        "type": "object",
+        "properties": {
+          "LINE_CODE": {
+            "type": "string",
+            "nullable": true
+          },
+          "LINE_NAME": {
+            "type": "string",
+            "nullable": true
+          },
+          "LINE_COLOR": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "stoplist": {
+        "type": "object",
+        "properties": {
+          "STATION_2CHAR": {
+            "type": "string",
+            "nullable": true
+          },
+          "STATIONNAME": {
+            "type": "string",
+            "nullable": true
+          },
+          "TIME": {
+            "type": "string",
+            "nullable": true
+          },
+          "PICKUP": {
+            "type": "string",
+            "nullable": true
+          },
+          "DROPOFF": {
+            "type": "string",
+            "nullable": true
+          },
+          "DEPARTED": {
+            "type": "string",
+            "nullable": true
+          },
+          "STOP_STATUS": {
+            "type": "string",
+            "nullable": true
+          },
+          "DEP_TIME": {
+            "type": "string",
+            "nullable": true
+          },
+          "TIME_UTC_FORMAT": {
+            "type": "string",
+            "nullable": true
+          },
+          "STOP_LINES": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/stoplines"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "stops": {
+        "type": "object",
+        "properties": {
+          "TRAIN_ID": {
+            "type": "string",
+            "nullable": true
+          },
+          "LINECODE": {
+            "type": "string",
+            "nullable": true
+          },
+          "BACKCOLOR": {
+            "type": "string",
+            "nullable": true
+          },
+          "FORECOLOR": {
+            "type": "string",
+            "nullable": true
+          },
+          "SHADOWCOLOR": {
+            "type": "string",
+            "nullable": true
+          },
+          "DESTINATION": {
+            "type": "string",
+            "nullable": true
+          },
+          "TRANSFERAT": {
+            "type": "string",
+            "nullable": true
+          },
+          "STOPS": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/stoplist"
+            },
+            "nullable": true
+          },
+          "CAPACITY": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/capacitylist"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "validTokenResponse": {
+        "type": "object",
+        "properties": {
+          "validToken": {
+            "type": "boolean"
+          },
+          "userID": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "vehicledatainfo": {
+        "type": "object",
+        "properties": {
+          "ID": {
+            "type": "string",
+            "nullable": true
+          },
+          "TRAIN_LINE": {
+            "type": "string",
+            "nullable": true
+          },
+          "DIRECTION": {
+            "type": "string",
+            "nullable": true
+          },
+          "ICS_TRACK_CKT": {
+            "type": "string",
+            "nullable": true
+          },
+          "LAST_MODIFIED": {
+            "type": "string",
+            "nullable": true
+          },
+          "SCHED_DEP_TIME": {
+            "type": "string",
+            "nullable": true
+          },
+          "SEC_LATE": {
+            "type": "string",
+            "nullable": true
+          },
+          "NEXT_STOP": {
+            "type": "string",
+            "nullable": true
+          },
+          "LONGITUDE": {
+            "type": "string",
+            "nullable": true
+          },
+          "LATITUDE": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
