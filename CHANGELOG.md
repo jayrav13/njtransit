@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
-- `fetch-njt-api-docs` Claude Code skill (`.claude/skills/`) that pulls NJ Transit's official reference PDFs into git-ignored `docs/api/reference/` and the developer Swagger specs into `docs/reference/njtransit/`, with a checksum manifest
+- `fetch-njt-api-docs` Claude Code skill (`.claude/skills/`) that pulls NJ Transit's official reference PDFs into git-ignored `docs/api/reference/` and the developer Swagger specs into `docs/reference/njtransit/`, with a checksum manifest. Its Python script (`fetch_docs.py`) also has `endpoints`, which lists every endpoint and form field in the specs, and `check`, which flags gem methods that send form fields the specs don't define
 - `docs/reference/njtransit/PORTAL_NOTES.md`: how the developer portal differs signed in vs. signed out, where the real reference lives, documented rate limits, and a gap analysis of the gem against the reference
 - `CLAUDE.md` "Overview and setup" section
 

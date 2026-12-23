@@ -1,6 +1,6 @@
 # NJ Transit Developer Portal: signed-in vs. public
 
-Notes from a walkthrough of `developer.njtransit.com` on 2026-12-23. The signed-in side was explored in Chrome with an account approved for all five developer APIs. The public side was checked with plain `curl` (no cookies, no storage) and by reading the portal's route table in its JS bundle (`/registration/assets/index-*.js`). Run `.claude/skills/fetch-njt-api-docs/scripts/fetch-docs.sh` to get the reference files. The Swagger specs, portal metadata and `MANIFEST.tsv` are committed in this folder. The PDFs and their text copies are downloaded to the git-ignored `docs/api/reference/` folder and are never committed.
+Notes from a walkthrough of `developer.njtransit.com` on 2026-12-23. The signed-in side was explored in Chrome with an account approved for all five developer APIs. The public side was checked with plain `curl` (no cookies, no storage) and by reading the portal's route table in its JS bundle (`/registration/assets/index-*.js`). Run `.claude/skills/fetch-njt-api-docs/scripts/fetch_docs.py fetch` to get the reference files. The Swagger specs, portal metadata and `MANIFEST.tsv` are committed in this folder. The PDFs and their text copies are downloaded to the git-ignored `docs/api/reference/` folder and are never committed.
 
 ## TL;DR
 
