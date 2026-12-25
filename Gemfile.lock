@@ -21,7 +21,7 @@ GEM
     ethon (0.19.2)
       ffi (>= 1.15.0)
       logger
-    faraday (2.16.0)
+    faraday (2.17.0)
       faraday-net_http (>= 2.0, < 3.6)
       json
       logger
